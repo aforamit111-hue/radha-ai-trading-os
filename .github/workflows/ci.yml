@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            packages/dashboard/package-lock.json
+            packages/engine/package-lock.json
+      - run: npm ci --prefix packages/dashboard
+      - run: npm ci --prefix packages/engine
+      - run: npm run lint --prefix packages/dashboard
+      - run: packages/engine/node_modules/.bin/tsc --noEmit -p packages/engine/tsconfig.json
+      - run: npm run build --prefix packages/dashboard

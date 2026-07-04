@@ -1,0 +1,10 @@
+services:
+  radha:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./packages/engine/database:/app/packages/engine/database
+    restart: unless-stopped
